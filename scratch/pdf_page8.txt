@@ -1,0 +1,144 @@
+Received 4 August 2025, accepted 25 August 2025, date of publication 2 September 2025, date of current version 8 September 2025.
+Digital Object Identifier 10.1 109/ACCESS.2025.3604877
+Audio-Based Neural Network to Classify
+Patients With Early Parkinson’s Disease
+WEIKANG HOU
+1, CHANGQIN QUAN
+1, ZHONGLUE CHEN
+2,
+SHENG CAO
+1, (Member, IEEE), KANG REN
+2, WEN SU3, AND ZHIWEI LUO1
+1Graduate School of System Informatics, Kobe University, Kobe 657-8501, Japan
+2GYENNO Technologies Company Ltd., Shenzhen 518000, China
+3Department of Neurology, Beijing Hospital, National Center of Gerontology, Institute of Geriatric Medicine, Chinese Academy of Medical Sciences,
+Beijing 100700, China
+Corresponding authors: Changqin Quan (quanchqin@gold.kobe-u.ac.jp) and Wen Su (suwendy@126.com)
+This work was supported by Japan Society for the Promotion of Science (JSPS) KAKENHI Grant Numbers JP25K15078.
+This work involved human subjects or animals in its research. Approval of all ethical and experimental procedures
+and protocols was granted by the Ethics Committee of Beijing Hospital.
+ABSTRACT Parkinson’s disease is a progressive neurodegenerative disorder, and identifying patients at the
+premotor stage enables early intervention and improved treatment outcomes. Dysarthria affects over 90%
+of Parkinson’s patients, making speech a valuable biomarker. In this study, we propose an end-to-end deep
+learning model to detect early-stage Parkinson’s disease based on speech signals. The model was trained and
+evaluated using recordings from 131 early-stage PD patients and 42 healthy controls, including sustained
+vowels (e.g., /A/, /O/) and repetitive syllables (e.g., /pa/, /ta/). Experimental results demonstrate that our
+model outperforms various deep learning and ensemble learning classifiers in terms of detection accuracy
+and F1-score, Among indicators, ACC reached 0.78, and F1-score reached 0.831. Furthermore, we explore
+the temporal dynamics of speech sequences to reveal their correlation with disease progression.
+INDEX TERMS Parkinson disease, deep learning, spectrum, speech recognition.
+I. INTRODUCTION
+Parkinson’s disease (PD) is a neurodegenerative disease
+that occurs in middle-aged and elderly people. The gradual
+loss of dopaminergic neurons in the substantia nigra of
+the midbrain is one of the main pathological features of
+PD, which ultimately leads to dysfunction of the basal
+ganglia and a series of movement disorders, such as
+tremor, bradykinesia, and postural instability, and seriously
+affects the quality of life of patients. Consequently, basal
+ganglia dysfunction gives rise to bradykinesia, and postural
+instability, markedly reducing quality of life. In Europe,
+the prevalence of Parkinson’s disease has reached 108-257/
+100,000 per year in 2020, which is a high level among
+neurodegenerative diseases [1]. In addition to movement
+disorders, Parkinson’s disease leads to a range of non-motor
+disorders such as olfactory disturbances, dementia, sleep
+The associate editor coordinating the review of this manuscript and
+approving it for publication was Ding Xu
+ .disorders, and language disorders [2], with patients with
+REM sleep behavior disorders (RBD) having a risk of PD
+of up to 80-90%. In early studies related to the pathology
+of Parkinson’s disease, these non-motor symptoms were
+often attributed to other diseases or ignored. With the
+deeper exploration of studies related to neurodegenerative
+diseases, these non-motor symptoms have been shown to
+frequently appear several years - or even more than a decade -
+before the classical motor symptoms [3]. Therefore, tracking
+and detecting non-motor symptoms has become crucial
+in optimizing the early diagnosis of Parkinson’s disease.
+In addition, improving the timeliness of intervention has
+attracted increasing attention from the medical community
+due to its critical role.
+In general, the diagnosis of Parkinson’s disease focuses
+on the clinical assessment of movement status, but this
+diagnostic approach based on movement tracking has some
+shortcomings. On the one hand, such diagnosis requires
+sufficient clinical experience of clinicians, because early PD
+VOLUME 13, 2025
+2025 The Authors. This work is licensed under a Creative Commons Attribution 4.0 License.
+For more information, see https://creativecommons.org/licenses/by/4.0/ 154283
+
+--- PAGE 8 ---
+
+W. Hou et al.: Audio-Based Neural Network to Classify Patients With Early PD
+TABLE 3. Performance of hybrid and single features in different networks.
+features possess superior competitiveness in early PD diag-
+nosis classification tasks. Although neural networks cannot
+provide detailed interpretability analysis like traditional
+methods, the fusion strategy reduces human intervention
+while enhancing the stability and accuracy of classification
+predictions. In the experiments, the Hybrid feature achieved
+an ACC metric 0.015 higher than using neural networks alone
+in Time-CNN, and also saw improvements of 0.018 and
+0.02 in this metric in tlenet and TWIESN, respectively.
+These results suggest that combining manually extracted
+features with deep learning features may provide a more
+comprehensive representation of speech signals in patients
+with early-stage Parkinson’s disease. To assess the stability
+of the model under different data partitions, we used 5-fold
+cross-validation and calculated the standard deviation of
+the performance metrics for each fold. In our 5-fold cross-
+validation experiment, the performance rankings of different
+models across folds were not entirely consistent. In most
+folds, Time-CNN showed better results. Tlenet exhibited
+greater variability, possibly due to higher sensitivity to data
+partitioning in cross-validation. Of course, this inconsistency
+may also stem from the heterogeneity of the data itself,
+with minor differences in category distribution, feature
+variability, or noise levels across folds. We also noticed that
+after introducing hybrid features, the standard deviation of
+each fold increased across different models. This may be
+due to the expansion of feature dimensions relative to the
+insufficient number of samples, causing differences in data
+structure to have a significant impact on the prediction results.
+The hyperparameter settings for the three different network
+models are shown in Table 4.
+In addition, Time-CNN always reported the best results
+of the three different methods, whether in experiments using
+hybrid or single features, reaching 0.831 and 0.47 for F1
+and MCC in the hybrid model experiments, which are
+significantly better than the rest of the tlenet and TWIESN,
+the relationships between accuracy and loss across different
+training epochs are shown in the figure 6. This may be since
+Time-CNN uses a 2D-CNN structure to process the log-Meier
+spectrograms compared to the tlenet’s multi-scale convolu-
+tional kernel temporal features and TWIESN’s projection
+space processing, Time-CNN better preserves the structural
+properties of the spectrograms, which results in stronger
+sensitivity to specific anomalous patterns. Besides, Time-
+CNN takes a direct spreading between 2D-CNN and ordinaryTABLE 4. Hyperparameter search space of neural networks.
+CNN and subsequently uses the output of ordinary CNN to
+input the fully-connected layer, and this modular construction
+is easier to tune, while the multiple-scale convolutional kernel
+fusion paths of TLENET make the optimal hyper-parameter
+tuning more complicated, and TWIESN is because most of
+the parameters are initialized by the reservoir (e.g. spectral
+radius, leak rate) defined and controlled by the reservoir
+initialization [34], which makes the hyper-parameter tuning
+very sensitive to the classification results and difficult to tune
+compared to Time-CNN.
+In addition, we analyzed the log-Meier spectrogram
+and linear scale of the speech data in the speech data
+sustained vowel /a/. Figure 7 shows an example of log-Meier
+spectrogram heatmap image of a 52-year-old male healthy
+control and a 57-year-old female early PD patient. The
+heatmap is generated by back-propagating the gradient of the
+last convolutional layer based on the classification output and
+mapping it back to the original image size superimposed.
+We note that the energy of the speech signal of the early
+patient is still concentrated in the low-frequency region
+(<1000 Hz) compared to that of the healthy controls, but the
+energy in the high-frequency region (2000 Hz and above)
+is unevenly attenuated, as indicated by the appearance of
+slight ripples and irregularities over time, which resembles
+154290 VOLUME 13, 2025

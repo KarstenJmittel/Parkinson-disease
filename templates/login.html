@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — VoiceScreen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #080d12;
+            --surface: #13202f;
+            --teal: #3ecfcf;
+            --text: #e8f0f8;
+            --text2: #8fa8c0;
+            --red: #ef4444;
+        }
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 10px; }
+        p { color: var(--text2); font-size: 0.9rem; margin-bottom: 30px; }
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #0d1520;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+            letter-spacing: 0.5em;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        input:focus { border-color: var(--teal); }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--teal);
+            color: #020d0d;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: scale(1.02); }
+        .error { color: var(--red); font-size: 0.85rem; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>Admin Access</h1>
+        <p>Please enter your secret PIN to continue</p>
+        <form method="POST">
+            <input type="password" name="password" placeholder="••••" required autofocus>
+            <button type="submit">Unlock Dashboard</button>
+        </form>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>

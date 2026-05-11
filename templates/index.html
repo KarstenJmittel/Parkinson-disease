@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceScreen — Speech Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css?v=2" />
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="/" class="nav-brand">
+      <span class="brand-icon">◎</span>
+      <span>VoiceScreen</span>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-link active">Analyze</a>
+      <a href="/how-it-works" class="nav-link">How It Works</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="wave-ring ring-1"></div>
+      <div class="wave-ring ring-2"></div>
+      <div class="wave-ring ring-3"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Non-invasive · Speech-based · AI-powered</p>
+      <h1 class="hero-title">Your Voice <br /><em>Tells a Story</em></h1>
+      <p class="hero-desc">
+        Our deep learning model listens to subtle patterns in speech —
+        tremors, rhythm irregularities, vocal stability — that may be early indicators worth discussing with a doctor.
+      </p>
+      <div class="hero-disclaimer">
+        <span class="disc-icon">🛡️</span>
+        <span><strong>Professional Notice:</strong> This framework is a screening tool designed for clinical awareness. Results must be reviewed by a licensed healthcare professional.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN ANALYSIS CARD -->
+  <section class="analysis-section">
+    <div class="container">
+
+      <!-- INPUT TABS -->
+      <div class="card analysis-card">
+
+        <!-- PATIENT DETAILS FORM -->
+        <div class="patient-details-form">
+          <h3 class="form-title">Patient Information <span
+              style="font-weight:700;color:#ff4444;font-size:0.8rem;">(Required)</span></h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patientName">Patient Name <span style="color:#ff4444">*</span></label>
+              <input type="text" id="patientName" placeholder="e.g. John Doe" autocomplete="off" required />
+            </div>
+            <div class="form-group" style="max-width: 120px;">
+              <label for="patientAge">Age <span style="color:#ff4444">*</span></label>
+              <input type="number" id="patientAge" placeholder="65" min="1" max="120" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="patientConcern">Primary Concern / Notes</label>
+            <textarea id="patientConcern" rows="2" placeholder="e.g. Hand tremors noticed for 2 months..."></textarea>
+          </div>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="record">
+            <span class="tab-icon">🎙</span> Record Live
+          </button>
+          <button class="tab-btn" data-tab="upload">
+            <span class="tab-icon">📁</span> Upload File
+          </button>
+          <button class="tab-btn" data-tab="demo">
+            <span class="tab-icon">🧪</span> Try Demo
+          </button>
+        </div>
+
+        <!-- RECORD TAB -->
+        <div class="tab-panel active" id="tab-record">
+          <div class="record-instructions">
+            <p>Speak clearly for <strong>5–10 seconds</strong>. <br/>💡 <em style="font-size: 0.85rem; color: #8fa8c0;">Pro-Tip: Use your natural, comfortable pitch for best results.</em></p>
+            <div class="prompt-chips">
+              <span class="chip">"Ahhh…" (sustained vowel)</span>
+              <span class="chip">"Count 1 to 10"</span>
+              <span class="chip">"Low to High pitch slide"</span>
+            </div>
+          </div>
+
+          <div class="recorder-center">
+            <div class="mic-container" id="micContainer">
+              <div class="mic-pulse" id="micPulse"></div>
+              <button class="mic-btn" id="recordBtn" title="Click to start recording" aria-label="Start recording"
+                type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </button>
+            </div>
+            <p id="micLabel" onclick="document.getElementById('recordBtn').click()"
+              style="cursor:pointer;font-size:0.82rem;color:#8fa8c0;margin:0;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s;"
+              onmouseover="this.style.color='#e8f0f8'" onmouseout="this.style.color='#8fa8c0'">Tap to Record</p>
+
+            <div id="recordStatus" class="record-status hidden">
+              <div class="rec-dot"></div>
+              <span id="recordTimer">0:00</span>
+            </div>
+
+            <div class="waveform-container" id="waveformContainer">
+              <canvas id="liveWaveform" width="600" height="80"></canvas>
+            </div>
+
+            <div class="record-actions" id="recordActions" style="display:none">
+              <button class="btn btn-ghost" id="retakeBtn">↺ Retake</button>
+              <button class="btn btn-primary" id="analyzeRecordingBtn">Analyze Recording →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPLOAD TAB -->
+        <div class="tab-panel" id="tab-upload">
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone-inner">
+              <div class="drop-icon">⬆</div>
+              <p class="drop-title">Drop your audio file here</p>
+              <p class="drop-sub">Supports WAV, MP3, OGG, M4A · Max 50MB</p>
+              <input type="file" id="fileInput" accept=".wav,.mp3,.ogg,.webm,.m4a" hidden />
+              <button class="btn btn-outline" onclick="document.getElementById('fileInput').click()">Browse
+                Files</button>
+            </div>
+          </div>
+          <div class="file-preview hidden" id="filePreview">
+            <div class="file-info">
+              <span class="file-icon">🎵</span>
+              <div>
+                <p class="file-name" id="fileName">—</p>
+                <p class="file-meta" id="fileMeta">—</p>
+              </div>
+            </div>
+            <audio id="audioPreview" controls></audio>
+            <button class="btn btn-primary" id="analyzeUploadBtn">Analyze File →</button>
+          </div>
+        </div>
+
+        <!-- DEMO TAB -->
+        <div class="tab-panel" id="tab-demo">
+          <div class="demo-info">
+            <div class="demo-graphic">
+              <div class="demo-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <h3>Try without recording</h3>
+            <p>We'll run the model on a synthetic audio signal to show you how the analysis looks. Perfect for exploring
+              the interface.</p>
+            <button class="btn btn-primary" id="runDemoBtn">Run Demo Analysis →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOADING STATE -->
+      <div class="loading-panel hidden" id="loadingPanel">
+        <div class="loader-graphic">
+          <div class="loader-wave">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <p class="loader-title">Analyzing your voice…</p>
+        <div class="loader-steps">
+          <div class="loader-step active" id="step1">
+            <span class="step-dot"></span> Preprocessing audio
+          </div>
+          <div class="loader-step" id="step2">
+            <span class="step-dot"></span> Extracting mel spectrogram
+          </div>
+          <div class="loader-step" id="step3">
+            <span class="step-dot"></span> CNN feature extraction
+          </div>
+          <div class="loader-step" id="step4">
+            <span class="step-dot"></span> BiLSTM temporal analysis
+          </div>
+          <div class="loader-step" id="step5">
+            <span class="step-dot"></span> Computing result
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULT PANEL -->
+      <div class="result-panel hidden" id="resultPanel">
+        <div class="result-header">
+          <div class="result-icon-wrap" id="resultIconWrap">
+            <span class="result-icon" id="resultIcon">—</span>
+          </div>
+          <div>
+            <p class="result-eyebrow">Analysis Complete</p>
+            <h2 class="result-label" id="resultLabel">—</h2>
+            <p class="result-sublabel" id="resultSublabel">—</p>
+            <div id="modelBadge" class="title-tag" style="margin-top:8px; display:inline-block; display:none;">Wav2Vec 2.0</div>
+          </div>
+        </div>
+
+        <div class="confidence-section">
+          <h3 class="section-title">Confidence Scores</h3>
+          <div class="confidence-bars">
+            <div class="conf-row">
+              <span class="conf-label">Healthy Speech Patterns</span>
+              <div class="conf-bar-wrap">
+                <div class="conf-bar healthy-bar" id="healthyBar" style="width:0%"></div>
+              </div>
+              <span class="conf-val" id="healthyVal">—</span>
+            </div>
+            <div class="conf-row">
+              <span class="conf-label">Atypical Speech Patterns</span>
+              <div class="conf-bar-wrap">
+                <div class="conf-bar pd-bar" id="pdBar" style="width:0%"></div>
+              </div>
+              <span class="conf-val" id="pdVal">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="spectrogram-section">
+          <h3 class="section-title">📊 Voice Biomarker Overview <span class="title-tag">Simplified View</span></h3>
+          <p class="section-desc">Key patterns identified in your vocal sample.</p>
+          
+          <div class="biomarker-grid" id="biomarkerGrid">
+            <div class="biomarker-card">
+              <div class="bc-header">
+                <span class="bc-icon">〰</span>
+                <span class="bc-name">Rhythm Stability</span>
+              </div>
+              <div class="bc-bar-wrap"><div class="bc-bar" id="bar-rhythm" style="width: 0%"></div></div>
+              <div class="bc-footer">
+                <span class="bc-status" id="status-rhythm">Analyzing...</span>
+                <span class="bc-pct" id="pct-rhythm">0%</span>
+              </div>
+            </div>
+            
+            <div class="biomarker-card">
+              <div class="bc-header">
+                <span class="bc-icon">📉</span>
+                <span class="bc-name">Pitch Control</span>
+              </div>
+              <div class="bc-bar-wrap"><div class="bc-bar" id="bar-pitch" style="width: 0%"></div></div>
+              <div class="bc-footer">
+                <span class="bc-status" id="status-pitch">Analyzing...</span>
+                <span class="bc-pct" id="pct-pitch">0%</span>
+              </div>
+            </div>
+
+            <div class="biomarker-card">
+              <div class="bc-header">
+                <span class="bc-icon">🌪</span>
+                <span class="bc-name">Vocal Clarity</span>
+              </div>
+              <div class="bc-bar-wrap"><div class="bc-bar" id="bar-clarity" style="width: 0%"></div></div>
+              <div class="bc-footer">
+                <span class="bc-status" id="status-clarity">Analyzing...</span>
+                <span class="bc-pct" id="pct-clarity">0%</span>
+              </div>
+            </div>
+          </div>
+          
+
+        </div>
+
+        <div class="what-next">
+          <h3 class="section-title">What should I do next?</h3>
+          <div class="next-cards" id="nextCards">
+            <!-- filled by JS -->
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-ghost" id="analyzeAgainBtn">← Analyze Another</button>
+          <a href="/how-it-works" class="btn btn-outline">Learn How It Works</a>
+        </div>
+
+        <div class="result-disclaimer">
+          <p>⚠ This result is generated by an AI model trained on speech audio and is <strong>not a clinical
+              diagnosis</strong>. Please consult a neurologist or movement disorder specialist for proper evaluation.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONSENT MODAL -->
+  <div class="modal-backdrop hidden" id="consentModal">
+    <div class="modal">
+      <div class="modal-icon">🔒</div>
+      <h3>Share for Clinical Review?</h3>
+      <p>Your local AI has finished the analysis. Would you like to securely share your recording with your doctor? This helps improve the diagnosis and provides a permanent record in your medical history.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="declineShareBtn">No, keep private</button>
+        <button class="btn btn-primary" id="confirmShareBtn">Yes, share with doctor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon">◎</span> VoiceScreen
+      </div>
+      <p class="footer-note">Built with CNN–BiLSTM deep learning · Francis Xavier Engineering College · CSBS Dept</p>
+      <p class="footer-disc">Not a substitute for medical advice. For research & awareness purposes only. · <a
+          href="/admin" style="color:inherit; text-decoration:none; opacity:0.4;">Admin</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+  <script src="/static/js/inference.js"></script>
+  <script src="/static/js/app.js?v=3"></script>
+</body>
+
+</html>

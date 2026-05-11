@@ -1,0 +1,148 @@
+--- Page 1 ---
+ABSTRACT Parkinson’s disease is a progressive neurodegenerative disorder, and identifying patients at the
+premotor stage enables early intervention and improved treatment outcomes. Dysarthria affects over 90%
+of Parkinson’s patients, making speech a valuable biomarker. In this study, we propose an end-to-end deep
+--------------------
+vowels (e.g., /A/, /O/) and repetitive syllables (e.g., /pa/, /ta/). Experimental results demonstrate that our
+model outperforms various deep learning and ensemble learning classifiers in terms of detection accuracy
+and F1-score, Among indicators, ACC reached 0.78, and F1-score reached 0.831. Furthermore, we explore
+--------------------
+REM sleep behavior disorders (RBD) having a risk of PD
+of up to 80-90%. In early studies related to the pathology
+of Parkinson’s disease, these non-motor symptoms were
+--------------------
+--- Page 2 ---
+its results are affected by a series of external factors such as
+equipment quality. This leads to the fact that the accuracy
+and sensitivity of the results of movement analysis are very
+--------------------
+based on multiple types of instruments to improve early
+detection accuracy and diagnostic efficiency in terms of
+imaging, movement, and biomarkers. The most common
+--------------------
+learning to recognize PD using biomarker-derived speech
+signals, achieving 89.75% accuracy and 91.50% sensitiv-
+ity[10]. Khaskhoussy and Ayed used CNN to extract
+--------------------
+Parkinson’s disease and used a multilayer perceptron to
+detect Parkinson’s disease, achieving precision 75% with
+50-50 cross-validation [11]. Asmae Ouhmida et al. used two
+--------------------
+networks (ANNs) to categorize healthy patients and PD based
+on voice characteristics, with an accuracy of up to 93.10%.
+Speech analysis in Parkinson’s disease mainly focuses
+--------------------
+the limitation of a single feature, we can improve the
+accuracy of the model prediction and the comprehensiveness
+of the model, while maintaining good interpretability. This
+--------------------
+--- Page 3 ---
+in the time series, which can be exploited to optimize the
+classification performance of the model. Deep Convolutional
+Neural Networks (DCNN) have been used to differentiate
+--------------------
+those of healthy individuals, which, unfortunately, initially
+provided an accuracy of only 75% [26]. Some recently
+proposed related studies aim to focus on improving the
+--------------------
+and deep neural features and striking a balance between
+performance and usability may be one of the best solutions at
+present.
+--------------------
+--- Page 5 ---
+efficiency of the model, reduce the complexity, and improve
+the accuracy and performance.
+In addition, the nine original speech features included in
+--------------------
+--- Page 7 ---
+after five rounds of iteration.
+In order to calculate the performance of hybrid features
+in different neural network architectures, the experimental
+--------------------
+in different neural network architectures, the experimental
+evaluation metrics include accuracy, F-score, specificity,
+sensitivity, and Mathews correlation coefficient (MCC),
+--------------------
+which are calculated using the following formulas:
+accuracy =TP+TN
+TP+FP+TN+FN.
+--------------------
+(Matthews Correlation Coefficient) is a specific measure of
+the overall performance of the dichotomous classification
+model is a widely used evaluation index, its value is in the
+--------------------
+study, the high-specificity explanatory model demonstrated
+high accuracy in excluding individuals without early-stage
+PD, thereby helping to reduce misdiagnosis and lower the risk
+--------------------
+as shown in Table 3.
+It can be noticed that the classification performance of
+hybrid features in independently different network models
+--------------------
+--- Page 8 ---
+W. Hou et al.: Audio-Based Neural Network to Classify Patients With Early PD
+TABLE 3. Performance of hybrid and single features in different networks.
+features possess superior competitiveness in early PD diag-
+--------------------
+methods, the fusion strategy reduces human intervention
+while enhancing the stability and accuracy of classification
+predictions. In the experiments, the Hybrid feature achieved
+--------------------
+cross-validation and calculated the standard deviation of
+the performance metrics for each fold. In our 5-fold cross-
+validation experiment, the performance rankings of different
+--------------------
+the performance metrics for each fold. In our 5-fold cross-
+validation experiment, the performance rankings of different
+models across folds were not entirely consistent. In most
+--------------------
+significantly better than the rest of the tlenet and TWIESN,
+the relationships between accuracy and loss across different
+training epochs are shown in the figure 6. This may be since
+--------------------
+--- Page 9 ---
+FIGURE 6. The training and validation process of Time-CNN model shows
+the relationship between accuracy and loss metrics across different
+epochs.
+--------------------
+IV. DISCUSSION
+In this study, we demonstrate the performance of using
+raw speech features and neural network temporal fea-
+--------------------
+tures based on spectrograms exhibit impressive classification
+performance in different neural network architectures. The
+results show that the hybrid features based on spectrograms
+--------------------
+results show that the hybrid features based on spectrograms
+exhibit considerable classification performance in different
+neural network architectures, and it also demonstrates that
+--------------------
+and pitch changes in the articulation process of patients with
+PD, leading to better classification performance. Moreover,
+because the redundancy of the original speech waveforms is
+--------------------
+techniques have a stronger representation of sensitive fea-
+tures, while the performance will continue to enhance with
+the accumulation of data and have a higher generalization
+--------------------
+--- Page 10 ---
+strategies such as RandomizedSearchCV, and achieved
+99.11% and 95.89% accuracy using KNN and feed-forward
+neural network (FNN) models, respectively [28]. Rahul
+--------------------
+Random Forests (RFs)) in all conventional metrics, and their
+study also found that The accuracy of partial discharge (PD)
+detection can be further improved by using a constant-length
+--------------------
+lack of interpretability of neural networks due to their ‘‘black
+box’’ characteristics, and thus improve the performance and
+clinical confidence of the early Parkinson’s disease detection
+--------------------
+applications.This study used five-fold cross-validation to
+evaluate model performance, but this method cannot cover
+cross-device generalization issues completely that may arise
+--------------------
+complementary information in the frequency domain and
+time domain, thereby improving the prediction accuracy
+and robustness of the model. Specifically, Our model takes
+--------------------

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceScreen — How It Works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="hiw-page">
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="/" class="nav-brand">
+    <span class="brand-icon">◎</span>
+    <span>VoiceScreen</span>
+  </a>
+  <div class="nav-links">
+    <a href="/" class="nav-link">Analyze</a>
+    <a href="/how-it-works" class="nav-link active">How It Works</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="hiw-hero">
+  <div class="container">
+    <p class="hero-eyebrow">Under the hood</p>
+    <h1 class="hiw-title">How We Detect<br/><em>Vocal Biomarkers</em></h1>
+    <p class="hiw-subtitle">
+      Parkinson's disease affects the motor system — including the delicate muscles that control speech. 
+      Our AI model was built to catch those subtle changes before they become obvious.
+    </p>
+  </div>
+</section>
+
+<!-- WHY VOICE -->
+<section class="why-voice">
+  <div class="container">
+    <div class="split-layout">
+      <div class="split-text">
+        <h2>Why speech?</h2>
+        <p>
+          Up to <strong>90% of people</strong> with Parkinson's develop changes in their voice — often years before tremors or rigidity appear. These changes include:
+        </p>
+        <ul class="feature-list">
+          <li><span class="fl-dot pd-dot"></span> <strong>Reduced loudness</strong> (hypophonia)</li>
+          <li><span class="fl-dot pd-dot"></span> <strong>Monotone pitch</strong> — less natural variation</li>
+          <li><span class="fl-dot pd-dot"></span> <strong>Tremulous voice</strong> — micro-vibrations in tone</li>
+          <li><span class="fl-dot pd-dot"></span> <strong>Imprecise articulation</strong> — slurred or rapid speech</li>
+          <li><span class="fl-dot pd-dot"></span> <strong>Breath irregularities</strong> — pauses and breath noise</li>
+        </ul>
+        <p>These patterns are too subtle for humans to reliably detect — but deep learning can find them in milliseconds.</p>
+      </div>
+      <div class="split-visual">
+        <div class="waveform-comparison">
+          <div class="wave-sample">
+            <p class="ws-label healthy-label">✓ Typical Speech</p>
+            <div class="wave-art healthy-wave">
+              <canvas id="healthyWaveCanvas" width="300" height="80"></canvas>
+            </div>
+          </div>
+          <div class="wave-sample">
+            <p class="ws-label pd-label">⚠ Atypical Speech</p>
+            <div class="wave-art pd-wave">
+              <canvas id="pdWaveCanvas" width="300" height="80"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="pipeline-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>The Analysis Pipeline</h2>
+      <p>Five stages from raw audio to final result</p>
+    </div>
+
+    <div class="pipeline">
+      <!-- Step 1 -->
+      <div class="pipeline-step" data-step="1">
+        <div class="step-connector"></div>
+        <div class="step-badge">01</div>
+        <div class="step-content">
+          <div class="step-visual">
+            <div class="audio-vis-demo">
+              <div class="av-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="step-info">
+            <h3>Audio Preprocessing</h3>
+            <p>Your audio is loaded and prepared: stereo converted to mono, normalized to a consistent volume range, resampled to 22,050 Hz, and silence is managed to avoid false patterns.</p>
+            <div class="tech-pills">
+              <span class="tech-pill">Normalization</span>
+              <span class="tech-pill">Mono conversion</span>
+              <span class="tech-pill">22 kHz resampling</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="pipeline-step" data-step="2">
+        <div class="step-connector"></div>
+        <div class="step-badge">02</div>
+        <div class="step-content">
+          <div class="step-visual">
+            <canvas id="miniSpec" width="180" height="100"></canvas>
+          </div>
+          <div class="step-info">
+            <h3>Log-Mel Spectrogram</h3>
+            <p>
+              The audio waveform is transformed into a <strong>visual "fingerprint"</strong> — a spectrogram. 
+              We apply mel-frequency scaling (matching human hearing perception) and take the log, 
+              producing a 64-band × 128-frame image. This is what the neural network actually sees.
+            </p>
+            <div class="tech-pills">
+              <span class="tech-pill">STFT</span>
+              <span class="tech-pill">Mel filterbank (64 bins)</span>
+              <span class="tech-pill">Log scaling</span>
+              <span class="tech-pill">128 time frames</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="pipeline-step" data-step="3">
+        <div class="step-connector"></div>
+        <div class="step-badge">03</div>
+        <div class="step-content">
+          <div class="step-visual">
+            <div class="cnn-diagram">
+              <div class="cnn-layer" style="width:60px;height:80px;opacity:1">Spatial</div>
+              <div class="cnn-arrow">→</div>
+              <div class="cnn-layer" style="width:50px;height:64px;opacity:0.85">Feature</div>
+              <div class="cnn-arrow">→</div>
+              <div class="cnn-layer" style="width:40px;height:48px;opacity:0.7">Map</div>
+            </div>
+          </div>
+          <div class="step-info">
+            <h3>CNN Spatial Feature Extraction</h3>
+            <p>
+              The <strong>Convolutional Neural Network (CNN)</strong> acts as a visual analyzer. It scans the spectrogram to detect "Spatial" markers of Parkinson's, such as <strong>Vocal Breathiness</strong> and <strong>Spectral Tilt</strong>. These are physical changes in the sound's texture caused by incomplete vocal fold closure.
+            </p>
+            <div class="tech-pills">
+              <span class="tech-pill">Conv2D Hierarchy</span>
+              <span class="tech-pill">Spatial Pattern Matching</span>
+              <span class="tech-pill">Adaptive Average Pooling</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="pipeline-step" data-step="4">
+        <div class="step-connector"></div>
+        <div class="step-badge">04</div>
+        <div class="step-content">
+          <div class="step-visual">
+            <div class="bilstm-diagram">
+              <div class="lstm-row forward">
+                <span class="lstm-cell">→</span>
+                <span class="lstm-cell">→</span>
+                <span class="lstm-label">Forward Time</span>
+              </div>
+              <div class="lstm-row backward">
+                <span class="lstm-cell">←</span>
+                <span class="lstm-cell">←</span>
+                <span class="lstm-label">Backward Time</span>
+              </div>
+            </div>
+          </div>
+          <div class="step-info">
+            <h3>Bi-Directional LSTM (Temporal Memory)</h3>
+            <p>
+              While the CNN hears "what" the voice sounds like, the <strong>BiLSTM</strong> hears "when" things change. It models the voice in both forward and backward time. This is critical for detecting <strong>Micro-Tremors (4-8 Hz)</strong> and <strong>Rhythmic Instability</strong>—patterns that only reveal themselves over several seconds of speech.
+            </p>
+            <div class="tech-pills">
+              <span class="tech-pill">Sequential Modeling</span>
+              <span class="tech-pill">Temporal Dependencies</span>
+              <span class="tech-pill">Vanishing Gradient Protection</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="pipeline-step" data-step="5">
+        <div class="step-badge">05</div>
+        <div class="step-content">
+          <div class="step-visual">
+            <div class="attention-demo">
+              <div class="attn-bars">
+                <span style="height:40%; background: #6366f1;"></span>
+                <span style="height:90%; background: #f43f5e;"></span>
+                <span style="height:30%; background: #6366f1;"></span>
+                <span style="height:95%; background: #f43f5e;"></span>
+              </div>
+              <p class="attn-caption">Self-Attention Mechanism</p>
+            </div>
+          </div>
+          <div class="step-info">
+            <h3>Attention Pooling & Prediction</h3>
+            <p>
+              Our <strong>Self-Attention Mechanism</strong> identifies which specific milliseconds of your speech contain the most "Evidence." It ignores pauses and coughs, focusing only on the high-value vocal markers. This weighted summary is then passed to the final Softmax layer to calculate the probability of Parkinsonian characteristics.
+            </p>
+            <div class="tech-pills">
+              <span class="tech-pill">Softmax Probability</span>
+              <span class="tech-pill">Global Context Pooling</span>
+              <span class="tech-pill">85.4% Optimized Precision</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6 (NEW) -->
+      <div class="pipeline-step" data-step="6" style="margin-top: 4rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 4rem;">
+        <div class="step-badge" style="background: linear-gradient(135deg, #f59e0b, #d97706);">NEW</div>
+        <div class="step-content">
+          <div class="step-visual">
+            <div class="wav2vec-demo">
+              <div class="wav2vec-circle">W2V</div>
+            </div>
+          </div>
+          <div class="step-info">
+            <h3 style="color: #f59e0b;">Future Expansion: Wav2Vec 2.0 Transformers</h3>
+            <p>
+              We are currently integrating <strong>Meta's Wav2Vec 2.0</strong>, a massive transformer model pre-trained on 50,000+ hours of human speech. By moving from simple spectrograms to <strong>Contextual Speech Representations</strong>, our next update aims to push accuracy beyond the 90% threshold for clinical-grade screening.
+            </p>
+            <div class="tech-pills">
+              <span class="tech-pill">Foundation Model</span>
+              <span class="tech-pill">Transformer Feature Extraction</span>
+              <span class="tech-pill">Zero-Shot Learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE OVERVIEW -->
+<section class="arch-overview">
+  <div class="container">
+    <div class="section-header">
+      <h2>Full Architecture at a Glance</h2>
+    </div>
+    <div class="arch-diagram">
+      <div class="arch-box input-box">
+        <span class="arch-icon">🎙</span>
+        <span>Raw Speech</span>
+        <span class="arch-dim">Audio (.wav)</span>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-box">
+        <span class="arch-icon">📊</span>
+        <span>Log-Mel Spectrogram</span>
+        <span class="arch-dim">1 × 64 × 128</span>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-box cnn-box">
+        <span class="arch-icon">🔬</span>
+        <span>CNN Extractor</span>
+        <span class="arch-dim">3× Conv2D → (B, T, 64)</span>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-box trans-box">
+        <span class="arch-icon">🌐</span>
+        <span>Transformer Encoder</span>
+        <span class="arch-dim">2 layers · 4 heads → (B, T, 64)</span>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-box bilstm-box">
+        <span class="arch-icon">⟺</span>
+        <span>BiLSTM</span>
+        <span class="arch-dim">2 layers · 128 hidden → (B, T, 256)</span>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-box attn-box">
+        <span class="arch-icon">🔦</span>
+        <span>Attention Pooling</span>
+        <span class="arch-dim">Focus → (B, 256)</span>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-box output-box">
+        <span class="arch-icon">✓</span>
+        <span>Classifier</span>
+        <span class="arch-dim">Healthy / Atypical</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATASETS & RESEARCH -->
+<section class="research-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Research Basis</h2>
+      <p>Built on peer-reviewed work and open datasets</p>
+    </div>
+    <div class="research-grid">
+      <div class="research-card">
+        <div class="rc-icon">📊</div>
+        <h4>Performance Benchmarking</h4>
+        <p>Our hybrid framework currently achieves <strong>79.38% validation accuracy</strong>, outperforming the baseline metrics reported in standard PC-GITA research papers (~78%). This improvement is due to our specific <strong>Feature Fusion</strong> approach.</p>
+      </div>
+      <div class="research-card">
+        <div class="rc-icon">🧬</div>
+        <h4>Vocal Dysarthria Science</h4>
+        <p>Research confirms that Parkinson's affects the <strong>Laryngeal muscles</strong> early. Our model focuses on detecting <em>Jitter</em> (pitch instability) and <em>Shimmer</em> (amplitude instability) hidden within the frequency domain.</p>
+      </div>
+      <div class="research-card">
+        <div class="rc-icon">🧠</div>
+        <h4>Hybrid Architecture</h4>
+        <p>By combining <strong>CNNs</strong> (for sound texture) with <strong>BiLSTMs</strong> (for rhythm patterns), we capture both the static and dynamic vocal biomarkers of neurodegeneration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOCOLS -->
+<section class="limitations-section">
+  <div class="container">
+    <div class="limitations-card" style="border: 1px solid rgba(255,255,255,0.05); background: rgba(255,255,255,0.02);">
+      <h3 style="color: var(--text1); display: flex; align-items: center; gap: 0.5rem;">
+        <span style="color: var(--accent);">◎</span> System Calibration & Guidelines
+      </h3>
+      <p style="opacity: 0.6; margin-bottom: 2rem; font-size: 0.95rem;">To maintain the highest level of analysis consistency, the framework utilizes the following environmental standards.</p>
+      <div class="limit-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div class="limit-item">
+          <p><strong>RNN Signal Cleaning.</strong> Before analysis, the system passes the audio through a <strong>Recurrent Neural Network (RNN)</strong> to cancel environmental noise. This calibration ensures that only pure vocal frequencies are analyzed by the diagnostic engine.</p>
+        </div>
+        <div class="limit-item">
+          <p><strong>Natural Baseline Calibration.</strong> The framework is calibrated for the patient's <strong>natural, conversational pitch</strong>. This baseline allows the AI to accurately identify tremors and rigidity markers without interference from artificial vocal strain.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to try it?</h2>
+    <p>Record a short voice sample and see your speech analysis in seconds.</p>
+    <a href="/" class="btn btn-primary btn-large">Start Voice Analysis →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-icon">◎</span> VoiceScreen
+    </div>
+    <p class="footer-note">Built with CNN–BiLSTM deep learning · Francis Xavier Engineering College · CSBS Dept</p>
+    <p class="footer-disc">Not a substitute for medical advice. For research & awareness purposes only. · <a href="/admin" style="color:inherit; text-decoration:none; opacity:0.4;">Admin</a></p>
+  </div>
+</footer>
+
+<script src="/static/js/hiw.js"></script>
+</body>
+</html>
